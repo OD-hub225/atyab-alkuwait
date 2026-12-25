@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">أطياب الكويت | عطور أصلية قديمة ونادرة</title>
+  <meta name="description" content="متجر كويتي للعطور الأصلية القديمة والنادرة. تصفّح العطور بحسب سنة صدورها من 1913 إلى 2017 واطلب إلى باب منزلك." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#15120E">
+  <link rel="canonical" href="https://od-hub225.github.io/atyab-alkuwait/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="أطياب الكويت | عطور أصلية قديمة ونادرة" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="متجر كويتي للعطور الأصلية القديمة والنادرة. تصفّح العطور بحسب سنة صدورها من 1913 إلى 2017 واطلب إلى باب منزلك." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/atyab-alkuwait/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500;600&family=Reem+Kufi:wght@500;600&family=Almarai:wght@400;700&display=swap">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","url":"https://od-hub225.github.io/atyab-alkuwait/","image":"https://od-hub225.github.io/atyab-alkuwait/assets/img/og.jpg","@type":"Store","name":"Atyab Alkuwait","alternateName":"أطياب الكويت","telephone":"+96599099206","address":{"@type":"PostalAddress","addressCountry":"KW"},"sameAs":["https://www.instagram.com/a6yab_alkuwait/"]}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Motion: use these curves, never ease-in or "transition: all". Put hover movement inside
+       @media (hover: hover) and (pointer: fine). Durations: references/design-skills.md. */
+    :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
+    /* Press feedback. A design rule that sets its own transition on a button must include "scale 160ms var(--ease-out)". */
+    @media (prefers-reduced-motion: no-preference) {
+      button, .btn, [data-book] { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active, [data-book]:active { scale: .97; }
+    }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+    /* Booking: treatment, clinic, day and time, details; finished on the site */
+    .bk { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+    .bk-scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .bk-panel { position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.2); }
+    @media (min-width: 760px) { .bk { place-items: center; } .bk-panel { width: min(640px, 92vw); max-height: 88vh; border-radius: var(--r-lg); } }
+    .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 6px; }
+    .bk-head h2 { font-size: 30px; line-height: 1.15; }
+    html[lang="ar"] .bk-head h2 { font-size: 23px; line-height: 1.5; }
+    .bk-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .bk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 20px 10px; }
+    .bk-step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-block-start: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; line-height: 1.3; text-align: start; cursor: pointer; }
+    .bk-step.is-done { border-color: var(--soft); color: var(--ink); }
+    .bk-step[aria-current="step"] { border-color: var(--act); color: var(--ink); font-weight: 600; }
+    .bk-step:disabled { cursor: default; }
+    .bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; display: grid; gap: 20px; align-content: start; }
+    .bk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+    .bk-q { font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .bk-q:focus { outline: none; }
+    .bk-gh { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .bk-group { display: grid; gap: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; display: inline-flex; }
+    .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opt > span { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.3; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .opt input:hover + span { border-color: var(--act); }
+    .opt input:checked + span { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .opt input[type="checkbox"]:checked + span::before { content: "✓"; font-weight: 700; }
+    .bk-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+    .bk-add { min-height: 44px; padding: 0; border: 0; background: none; color: var(--act); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .opts.col { display: grid; gap: 10px; }
+    .opt-card { display: block; }
+    .opt-card > span { display: grid; gap: 2px; width: 100%; padding: 14px 18px; border-radius: var(--r-sm); }
+    .opt-card small { font-size: 14px; opacity: .85; }
+    .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .day { display: block; }
+    .day > span { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 72px; padding: 6px 2px; border-radius: var(--r-sm); text-align: center; line-height: 1.25; }
+    .day b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day small { font-size: 12.5px; }
+    .bk-field { display: grid; gap: 8px; }
+    .bk-field label:not(.bk-q) { font-size: 15px; font-weight: 600; }
+    .bk-field input, .bk-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: 16px; line-height: 1.5; }
+    .bk-field textarea { resize: vertical; min-height: 84px; }
+    .bk-field input:focus, .bk-field textarea:focus { outline: 2px solid var(--act); outline-offset: 1px; border-color: var(--act); }
+    .bk-sum { display: grid; gap: 6px; }
+    .bk-sum dl { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding-inline: 16px; }
+    .bk-sum dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-block: 8px; border-block-end: 1px solid var(--line); }
+    .bk-sum dl > div:last-child { border-block-end: 0; }
+    .bk-sum dt { font-size: 13.5px; color: var(--muted); }
+    .bk-sum dd { margin: 0; font-weight: 600; line-height: 1.45; grid-column: 1; }
+    .bk-edit { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--act); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .bk-done { display: grid; gap: 10px; padding-block: 12px; }
+    .bk-err { margin: 0; padding-inline: 20px; color: var(--error); font-size: 15px; font-weight: 500; }
+    .bk-err:empty { display: none; }
+    .bk-foot { display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); }
+    .bk-foot .btn { flex: 1; }
+    .bk-foot [data-bk-back], .bk-foot [data-bk-done] { flex: 0 1 auto; }
+    ::selection { background: var(--act); color: var(--on-act); } .price, .day b, .opt { font-variant-numeric: tabular-nums; } .txt, .bk-chosen > span, .answer { min-width: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt > span { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 160ms var(--ease-out); } .opt:active > span { scale: .97; }
+      .bk-panel { transition: translate 380ms var(--ease-drawer); } .bk-scrim, .menu { transition: opacity 240ms var(--ease-out); } .answer > * { transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out); }
+      @starting-style { .bk-panel { translate: 0 60px; } .bk-scrim, .menu { opacity: 0; } .answer > * { opacity: 0; translate: 0 8px; } }
+    }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .cal { display: grid; gap: 8px; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top button:disabled { opacity: .35; cursor: default; }
+    .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; } .cal-wk small { font-size: 12px; color: var(--muted); }
+    .cell { display: block; } .cell > span { width: 100%; justify-content: center; padding: 0; border-radius: var(--r-sm); } .cell b { font-weight: 500; } .cell input:disabled { cursor: default; } .cell input:disabled + span { border-color: transparent !important; background: none; color: var(--muted); opacity: .5; }
+    .bk-ref { font-weight: 700; } .bk-acts { display: flex; flex-wrap: wrap; gap: 4px 22px; } .bk-line { display: block; } .bk-line small { font-weight: 400; color: var(--muted); font-size: 14px; } .bk-total { margin-block-start: 6px; } .bk-card { display: grid; gap: 6px; } .bk-card + .bk-card { margin-block-start: 18px; } .bk-demo { padding: 12px 16px; border-radius: var(--r-sm); background: var(--tint); } .opt small { font-size: 14px; } [aria-invalid] { border-color: var(--error) !important; }
+    .hint { color: var(--muted); font-size: 15px; line-height: 1.7; } #bk-phone { direction: ltr; } html[dir="rtl"] #bk-phone { text-align: right; }
+    h1, h2, h3, p, ol, ul, dl, blockquote, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+    /* ---------- DESIGN: the shop's black and gold seal, and a page that takes the colour of whichever bottle is on show ---------- */
+    :root { --paper: #F4F4F1; --card: #FFFFFF; --ink: #15120E; --muted: #5E5850; --line: #D9D7D0; --act: #15120E; --act-d: #33291A; --on-act: #F3DDA6; --soft: #8C857A; --tint: #E9E7E0; --error: #A3231B; --note: #15120E; --lk: #6E5312;
+      --scrim: rgba(21,18,14,.62); --r-sm: 3px; --r-lg: 4px; --r-pill: 3px; --gut: 20px; --gap: 96px; --disp: 'Bodoni Moda', serif; --text: 'Jost', sans-serif; --text-en: 'Jost', sans-serif; --disp-ar: 'Reem Kufi', sans-serif; --text-ar: 'Almarai', sans-serif; --stage: #EBD3D6; }
+    :root { --dw: 400; } html[lang="ar"] { --dw: 500; }
+    html[lang="ar"] { --disp: var(--disp-ar); --text: var(--text-ar); } html[lang="ar"] [lang="en"] { font-family: var(--text-en); }
+    body { font-family: var(--text); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--paper); } html[lang="ar"] body { font-size: 16.5px; line-height: 1.85; }
+    h1, h2, h3 { font-family: var(--disp); font-weight: var(--dw, 400); }
+    .bk-head h2, html[lang="ar"] .bk-head h2 { font-size: 24px; }
+    .wrap { width: min(1200px, 100% - 2 * var(--gut)); margin-inline: auto; } .sec { padding-block-start: var(--gap); }
+    .lead { color: var(--muted); max-width: 58ch; margin-block-start: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 28px; border-radius: var(--r-pill); border: 1px solid transparent; font-weight: 700; font-size: 16px; line-height: 1.35; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); }
+    .btn-primary { background: var(--act); color: var(--on-act); } .btn-ghost { background: transparent; border-color: var(--soft); color: inherit; }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--lk, var(--act)); font-weight: 700; text-underline-offset: 6px; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--act-d); } .btn-ghost:hover { border-color: currentColor; } .link:hover { text-decoration-thickness: 2px; } }
+    .site-header { position: sticky; top: 0; z-index: 40; background: var(--paper); }
+    .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; }
+    .logo { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .bar nav { display: none; gap: 30px; margin-inline-start: 30px; } .bar nav a, .lang { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15.5px; font-weight: 600; }
+    .tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; } .tools .btn { display: none; min-height: 44px; padding: 6px 22px; font-size: 15px; } .tools .link { font-size: 15px; }
+    .lang { border: 0; background: none; padding: 0 6px; min-width: 44px; justify-content: center; cursor: pointer; }
+    .burger { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--soft); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+    .menu { position: fixed; inset: 0; z-index: 80; background: var(--paper); padding: 11px var(--gut) 32px; display: flex; flex-direction: column; gap: 4px; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-block-end: 28px; } .menu > a { font-family: var(--disp); font-weight: var(--dw, 400); font-size: 28px; min-height: 64px; display: flex; align-items: center; text-decoration: none; } .menu > .btn { margin-block-start: 22px; } .menu > .link { font-size: 17px; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin-block-start: 22px; }
+    .ask { display: grid; gap: 22px; } .rows a, .rows p { display: grid; gap: 0 20px; padding-block: 14px; border-block-end: 1px solid var(--line); text-decoration: none; } .rows span { color: var(--muted); font-size: 14.5px; } .rows b { font-weight: 700; } .rows a b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .foot { margin-block-start: var(--gap); padding-block: 26px 150px; border-block-start: 1px solid var(--line); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; } .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot small { color: var(--muted); font-size: 14px; }
+    .phonebar { position: fixed; z-index: 50; inset-inline: 0; inset-block-end: 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-block-start: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-drawer), visibility 300ms; }
+    .phonebar.on { transform: none; visibility: visible; } .phonebar .btn { width: 100%; }
+    .bk { color: var(--ink); } .bk-field input, .bk-field textarea { color: var(--ink); }
+    .concept-note { font-family: var(--text); max-width: calc(100vw - 32px); background: var(--note, #1d1a17); backdrop-filter: none; border-radius: var(--r-sm); } .bar-on .concept-note { inset-block-end: 90px; } .concept-note button { width: 32px; height: 32px; }
+    @media (min-width: 900px) { .bar { min-height: 84px; } .bar nav { display: flex; } .tools .btn { display: inline-flex; } .burger, .phonebar { display: none; } .ask { grid-template-columns: 1fr 1.2fr; gap: 80px; } .rows a, .rows p { grid-template-columns: 170px 1fr; } .foot { padding-block-end: 90px; } }
+
+    #main { overflow-x: clip; }
+    h1 { font-size: clamp(2.1rem, 3.2vw + 1rem, 3.7rem); line-height: 1.12; } html[lang="ar"] h1 { line-height: 1.45; } h2 { font-size: clamp(1.8rem, 1.6vw + 1.2rem, 2.7rem); line-height: 1.2; } html[lang="ar"] :is(h2, h3) { line-height: 1.55; }
+    .site-header { background: #15120E; color: #F3DDA6; } .site-header .burger { border-color: #6d5c35; } .site-header :focus-visible { outline-color: #F3DDA6; } .site-header .link { color: inherit; }
+    .logo { gap: 12px; font: 600 20px/1.3 var(--disp); } .logo img { width: 48px; height: 48px; border-radius: 50%; } @media (max-width: 480px) { .bar { gap: 6px; } .logo { gap: 8px; font-size: 17px; } .logo img { width: 42px; height: 42px; } .tools { gap: 6px; } .bag { padding-inline: 10px; } .lang { padding: 0 2px; font-size: 15px; } .tools > .link { display: none; } }
+    .bag { min-height: 44px; padding: 6px 14px; border: 1px solid #6d5c35; border-radius: var(--r-sm); background: none; cursor: pointer; font-weight: 600; font-size: 15px; white-space: nowrap; } .bag.bump { animation: bump 420ms var(--ease-out); } @keyframes bump { 40% { transform: scale(1.14); background: #F3DDA6; color: #15120E; } }
+    .hero { background: var(--stage); transition: background-color 900ms ease; overflow: clip; } .hero .wrap { display: grid; gap: 12px; padding-block: 18px 34px; } .hero-copy p { max-width: 46ch; margin-block-start: 4px; }
+    .stage { position: relative; height: 330px; margin-inline: calc(var(--gut) * -1); touch-action: pan-y; }
+    .year { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font: 400 min(47vw, 300px)/1 'Bodoni Moda', serif; color: color-mix(in oklab, var(--stage), #2a1c08 17%); transition: color 900ms ease; user-select: none; } .year span { display: block; height: 1em; overflow: hidden; } .year i { display: block; font-style: normal; transition: transform 1100ms var(--ease-in-out); } .year i b { display: block; height: 1em; font-weight: 400; }
+    .shot { position: absolute; inset: 0; } .shot figure { position: absolute; inset: 0; margin: 0; display: grid; grid-template: 100% / 100%; place-items: center; mix-blend-mode: multiply; } .shot figure.ph { mix-blend-mode: normal; } .shot img { height: 100%; width: 100%; object-fit: contain; filter: brightness(1.08) contrast(1.03); } .shot .ph img { filter: none; width: auto; height: 88%; max-width: 64%; object-fit: cover; }
+    .mist { position: absolute; z-index: 1; inset: 0; pointer-events: none; } .mist i { position: absolute; left: 50%; top: 26%; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 68%); opacity: 0; }
+    :is(.now h2, .good .n, .pv-t h2, .bag-l h3) bdi[lang="en"] { font-family: "Bodoni Moda", serif !important; font-weight: 500; } .now { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; min-height: 104px; } .now h2 { font-size: 25px; line-height: 1.3; } .now p { font-size: 15.5px; line-height: 1.6; } .now .btn { grid-column: 2; grid-row: 1 / 4; padding-inline: 20px; } .now .p { font-weight: 600; }
+    .rail-row { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 4px; margin-inline: -10px; } .step { width: 44px; height: 48px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; } .step:disabled { opacity: .3; cursor: default; }
+    .rail { display: flex; overflow-x: auto; scrollbar-width: none; border-block-start: 1px solid rgba(21,18,14,.55); } .rail::-webkit-scrollbar { display: none; } .rail button { position: relative; flex: 1 0 20%; min-height: 48px; padding: 12px 0 0; border: 0; background: none; cursor: pointer; font: 500 16px/1 'Jost', sans-serif; color: #40392f; } .rail button::before { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 50%; width: 1px; height: 9px; background: currentColor; transform-origin: top; transition: transform 350ms var(--ease-out); } .rail [aria-pressed="true"] { color: #15120E; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } .rail [aria-pressed="true"]::before { transform: scale(3, 1.5); }
+    .born { display: grid; gap: 8px; margin-block-start: 12px; } .born label { font-weight: 600; } .born-r { display: flex; gap: 8px; } .born input { width: 108px; min-height: 50px; border: 1px solid #15120E; border-radius: var(--r-sm); background: rgba(255,255,255,.72); font: 500 20px/1 'Jost', sans-serif; text-align: center; } .born input::placeholder { color: #6b645a; } .born-a { min-height: 27px; font-size: 15.5px; }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; margin-block: 18px 22px; } .tabs { display: flex; flex-wrap: wrap; gap: 8px; } .chip { min-height: 46px; min-width: 46px; padding: 8px 16px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: background-color 150ms ease, scale 160ms var(--ease-out); } .chip[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .sort { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); } .sort select { min-height: 46px; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--soft); border-radius: var(--r-sm); padding: 6px 12px; }
+    .goods { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 12px; } .good { display: flex; flex-direction: column; min-width: 0; } .good .see { padding: 0; border: 0; background: none; cursor: pointer; text-align: start; width: 100%; } .good .im { position: relative; display: block; overflow: hidden; background: var(--t); aspect-ratio: 1 / 1.14; } .good img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; filter: brightness(1.08) contrast(1.03); transition: transform 600ms var(--ease-out); } .good .ph img { object-fit: cover; object-position: 50% 25%; padding: 0; mix-blend-mode: normal; filter: none; }
+    .good .n { display: block; font: 500 19px/1.3 'Bodoni Moda', serif; padding-block-start: 10px; } html[lang="ar"] .good .n { line-height: 1.5; } .good .y { position: absolute; z-index: 1; inset-block-start: 8px; inset-inline-start: 8px; font: 500 15px/1.4 'Jost', sans-serif; background: #15120E; color: #F3DDA6; padding: 1px 8px; } .good small { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; } .good .p { font-weight: 600; font-size: 15px; margin-block: 4px 10px; } .good .btn { margin-block-start: auto; width: 100%; min-height: 46px; padding: 6px 8px; font-size: 15px; }
+    .more { display: flex; justify-content: center; margin-block-start: 30px; } .hint { font-size: 14.5px; }
+    .way { counter-reset: w; margin-block-start: 18px; display: grid; } .way li { counter-increment: w; position: relative; padding-inline-start: 52px; padding-block-end: 26px; max-width: 46ch; } .way li::before { content: counter(w); position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 34px; height: 34px; border-radius: 50%; background: #15120E; color: #F3DDA6; display: grid; place-items: center; font: 600 16px/1 'Jost', sans-serif; } .way li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 16px; inset-block: 38px 4px; width: 2px; background: #B8923A; transform-origin: top; }
+    dialog { color: var(--ink); background: var(--card); border: 0; padding: 0; margin: 0; max-width: none; max-height: none; } dialog::backdrop { background: var(--scrim); } body:has(dialog[open]) { overflow: hidden; }
+    .x { width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: var(--card); border-radius: var(--r-sm); cursor: pointer; color: inherit; }
+    #view { position: fixed; inset: auto 0 0; width: 100%; max-height: 92dvh; overflow-y: auto; } #view .x { position: absolute; z-index: 2; inset-block-start: 10px; inset-inline-end: 10px; } .pv-i { background: var(--t); height: 36dvh; } .pv-i img { width: 100%; height: 100%; object-fit: contain; padding: 14px; mix-blend-mode: multiply; filter: brightness(1.08) contrast(1.03); } .pv-i.ph img { mix-blend-mode: normal; filter: none; } .pv-t { padding: 18px var(--gut) 28px; display: grid; gap: 12px; } .pv-t h2 { font-size: 28px; } .pv-t .p { font-size: 20px; font-weight: 700; } .pv dl { margin: 0; } .pv dl div { display: flex; justify-content: space-between; gap: 20px; padding-block: 7px; border-block-end: 1px solid var(--line); font-size: 15px; } .pv dt { color: var(--muted); } .pv dd { margin: 0; text-align: end; }
+    .pyr { display: grid; gap: 4px; justify-items: center; } .pyr li { width: var(--w); min-height: 58px; padding: 8px 14px; background: var(--c); text-align: center; font-size: 15px; line-height: 1.5; } .pyr b { display: block; font-size: 13.5px; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--soft); border-radius: var(--r-sm); } .qty button { width: 46px; height: 46px; border: 0; background: none; cursor: pointer; font-size: 20px; } .qty b { min-width: 26px; text-align: center; } .pv-add { display: flex; gap: 12px; } .pv-add .btn { flex: 1; }
+    #bag { position: fixed; inset-block: 0; inset-inline: auto 0; width: min(440px, 100%); height: 100dvh; } #bag[open] { display: flex; flex-direction: column; } .bag-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-block-end: 1px solid var(--line); } .bag-h h2 { font-size: 26px; } .bag-l { flex: 1; overflow-y: auto; padding-inline: 20px; } .bag-l li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding-block: 16px; border-block-end: 1px solid var(--line); } .bag-l img { width: 76px; height: 88px; object-fit: contain; background: var(--card); } .bag-l h3 { font-size: 18px; } .bag-l p { font-size: 14.5px; color: var(--muted); } .bag-l .r { display: flex; justify-content: space-between; align-items: center; margin-block-start: 8px; } .bag-l .none { padding-block: 30px; display: grid; gap: 14px; justify-items: start; } .bag-f { padding: 14px 20px calc(18px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); display: grid; gap: 10px; } .bag-f .t { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; }
+    .fly { position: fixed; z-index: 200; width: 90px; height: 104px; object-fit: contain; pointer-events: none; mix-blend-mode: multiply; }
+    @media (hover: hover) and (pointer: fine) { .see:hover img { transform: scale(1.06) rotate(-1.5deg); } .btn-ghost:hover, .chip:hover { border-color: var(--act); } .rail button:hover::before { transform: scaleY(1.9); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .shot .in { animation: come 1000ms var(--ease-out) both; } .shot .out { animation: leave 420ms ease both; } @keyframes come { from { opacity: 0; transform: translateX(calc(var(--d, 1) * 46%)) rotate(calc(var(--d, 1) * 7deg)) scale(.86); } } @keyframes leave { to { opacity: 0; transform: translateX(calc(var(--d, 1) * -38%)) rotate(calc(var(--d, 1) * -5deg)) scale(.9); } }
+      .mist.go i { animation: puff 1500ms var(--ease-out) var(--l) both; } @keyframes puff { 0% { opacity: 0; transform: translate(-50%, 0) scale(.3); } 25% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), var(--y)) scale(3.4); } }
+      .now > * { animation: up 520ms var(--ease-out) both; } .now > :nth-child(2) { animation-delay: 70ms; } .now > :nth-child(3) { animation-delay: 140ms; } @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+      .js .good:not(.is-in) .im { clip-path: inset(100% 0 0 0); } .js .good:not(.is-in) img { transform: translateY(24%) scale(.9); } .good .im { transition: clip-path 800ms var(--ease-out) var(--l, 0ms); } .good img { transition: transform 900ms var(--ease-out) var(--l, 0ms); }
+      .js .way:not(.is-in) li { opacity: 0; transform: translateY(20px); } .js .way:not(.is-in) li::after { transform: scaleY(0); } .way li { transition: opacity 600ms ease, transform 600ms var(--ease-out); } .way li::after { transition: transform 700ms var(--ease-in-out) 300ms; } .way li:nth-child(2) { transition-delay: 260ms; } .way li:nth-child(2)::after { transition-delay: 620ms; } .way li:nth-child(3) { transition-delay: 560ms; }
+      #view[open] { animation: rise 340ms var(--ease-drawer); } #bag[open] { animation: slide 340ms var(--ease-drawer); } @keyframes slide { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 60px)); } } html[dir="rtl"] { --dir: -1; } @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+      .pyr.go li { animation: tier 620ms var(--ease-out) both; } .pyr.go li:nth-child(2) { animation-delay: 180ms; } .pyr.go li:nth-child(3) { animation-delay: 360ms; } @keyframes tier { from { opacity: 0; clip-path: inset(0 50% 0 50%); transform: translateY(-14px); } to { clip-path: inset(0); } }
+    }
+    @media (prefers-reduced-motion: reduce) { .year i, .hero, .year { transition: none; } .shot .out { display: none; } }
+    @media (min-width: 900px) {
+      :root { --gut: 40px; --gap: 132px; } .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 32px; align-items: center; padding-block: 0 34px; } .stage { grid-column: 1 / -1; grid-row: 1; height: min(60vh, 560px); margin: 0; } .year { font-size: min(36vw, 520px); }
+      .hero-copy { grid-column: 1; grid-row: 1; position: relative; z-index: 2; align-self: end; padding-block-end: 18px; } .hero-copy h1 { font-size: clamp(2.2rem, 3vw, 3.2rem); } .now { grid-column: 3; grid-row: 1; position: relative; z-index: 2; align-self: end; display: block; padding-block-end: 18px; } .now h2 { font-size: 34px; } .now .btn { margin-block-start: 12px; }
+      .rail-row { grid-column: 1 / -1; margin: 0; } .rail button { flex: 1 0 54px; } .born { grid-column: 1 / -1; grid-template-columns: auto auto 1fr; align-items: center; gap: 18px; margin-block-start: 22px; } .shot .ph img { height: 86%; }
+      .goods { grid-template-columns: repeat(4, 1fr); gap: 48px 22px; } .good .n { font-size: 22px; } #view { inset: 0; margin: auto; width: min(980px, calc(100% - 80px)); height: fit-content; } .pv { display: grid; grid-template-columns: 1fr 1.1fr; } .pv-i { height: 100%; min-height: 560px; } .pv-i img { position: absolute; inset-block: 0; inset-inline-start: 0; width: 47%; padding: 30px; } .pv-t { padding: 46px 40px 36px; align-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#main"><img src="assets/img/logo.jpg" width="104" height="104" alt=""><span data-i18n="brand"></span></a>
+      <nav data-i18n-attr="aria-label:a11y.nav" aria-label="أقسام الصفحة"><a href="#shop" data-i18n="nav.shop"></a><a href="#order" data-i18n="nav.order"></a></nav>
+      <div class="tools">
+        <button type="button" class="link" data-mybk hidden data-i18n="mine.open"></button>
+        <button type="button" class="lang" data-lang-toggle>English</button>
+        <button type="button" class="bag" data-bag></button>
+        <button type="button" class="burger" data-menu-open aria-controls="menu" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
+    <div class="menu-top"><a class="logo" href="#main"><img src="assets/img/logo.jpg" width="104" height="104" alt=""><span data-i18n="brand"></span></a><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#shop" data-i18n="nav.shop"></a><a href="#order" data-i18n="nav.order"></a>
+    <button type="button" class="btn btn-primary" data-bag></button>
+  </div>
+  <main id="main">
+<section class="hero" id="time"><div class="wrap">
+      <div class="hero-copy"><h1 data-i18n="hero.h"></h1><p data-i18n="hero.p"></p></div>
+      <div class="stage" id="stage"><div class="year" id="year" dir="ltr" aria-hidden="true"></div><div class="mist" id="mist" aria-hidden="true"></div><div class="shot" id="shot"></div></div>
+      <div class="now" id="now" aria-live="polite"></div>
+      <div class="rail-row">
+        <button type="button" class="step" data-step="-1" data-i18n-attr="aria-label:time.prev" aria-label="الأقدم"><svg class="icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="rail" id="rail" role="group" data-i18n-attr="aria-label:time.rail" aria-label="سنوات الصدور"></div>
+        <button type="button" class="step" data-step="1" data-i18n-attr="aria-label:time.next" aria-label="الأحدث"><svg class="icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <form class="born cta" id="born" novalidate><label for="by" data-i18n="born.l"></label><span class="born-r"><input id="by" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1985" dir="ltr"><button type="submit" class="btn btn-primary" data-i18n="born.go"></button></span><p class="born-a" id="borna" role="status"></p></form>
+    </div></section>
+    <section class="sec" id="shop"><div class="wrap">
+      <h2 class="reveal" data-i18n="shop.h"></h2><p class="lead" data-i18n="shop.p"></p>
+      <div class="tools-row"><div class="tabs" id="tabs" role="group" data-i18n-attr="aria-label:shop.filter" aria-label="التصنيف"></div><label class="sort"><span data-i18n="shop.sort"></span><select id="sort"></select></label></div>
+      <div class="goods" id="goods"></div>
+      <div class="more"><button type="button" class="btn btn-ghost" id="more"></button></div>
+    </div></section>
+    <section class="sec" id="order"><div class="wrap ask">
+      <div><h2 class="reveal" data-i18n="order.h"></h2><ol class="way" id="way"><li data-i18n="order.1"></li><li data-i18n="order.2"></li><li data-i18n="order.3"></li></ol></div>
+      <div class="rows">
+        <a href="tel:+96599099206"><span data-i18n="find.tel"></span><b><bdi dir="ltr">9909 9206</bdi></b></a>
+        <a href="https://wa.me/96599099206" data-wa="wa.msg" target="_blank" rel="noopener"><span data-i18n="find.wa"></span><b data-i18n="find.waT"></b></a>
+        <a href="https://www.instagram.com/a6yab_alkuwait/" target="_blank" rel="noopener"><span data-i18n="find.ig"></span><b><bdi dir="ltr">@a6yab_alkuwait</bdi></b></a>
+      </div>
+    </div></section>
+    <dialog id="view" data-i18n-attr="aria-label:view.t" aria-label="العطر"></dialog>
+    <dialog id="bag" data-i18n-attr="aria-label:bag.t" aria-label="الحقيبة"></dialog>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://www.instagram.com/a6yab_alkuwait/" target="_blank" rel="noopener" lang="en">Instagram</a><small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights"></span></small></div></footer>
+  <div class="phonebar" data-phonebar><button type="button" class="btn btn-primary" data-bag id="barbtn"></button></div>
+
+  <div class="concept-note" data-concept-banner role="note"><span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span><a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a><button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button></div>
+
+  <div class="bk" id="booking" data-booking hidden>
+    <div class="bk-scrim" data-bk-close></div>
+    <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+      <div class="bk-head"><h2 id="bk-title" data-i18n="bk.title"></h2><button type="button" class="bk-x" data-bk-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol class="bk-steps" data-i18n-attr="aria-label:bk.steps" aria-label="الخطوات"></ol>
+      <div class="bk-body"></div>
+      <p class="bk-err" id="bk-err" role="alert"></p>
+      <div class="bk-foot">
+        <button type="button" class="btn btn-ghost" data-bk-back data-i18n="bk.back"></button>
+        <button type="button" class="btn btn-primary" data-bk-next data-i18n="bk.next"></button>
+        <button type="button" class="btn btn-primary" data-bk-final data-i18n="bk.send" hidden></button>
+        <button type="button" class="btn btn-primary" data-bk-close data-bk-done data-i18n="bk.finish" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LG = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+    const T = (k) => I18N[LG()][k];
+    const both = (ar, en) => (LG() === 'ar' ? ar : en);
+    /* Arabic counted nouns: 1, 2, 3 to 10 (plural), 11 to 99 (accusative singular), whole hundreds (genitive singular) */
+    const count = (n, one, two, few, many, hundred) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : n.toLocaleString('en-US') + ' ' + (r === 0 ? hundred : r <= 2 ? hundred : r <= 10 ? few : many); };
+    /* Words shared by every page state; each site adds its own below */
+    const WORDS = {
+      ar: { 'a11y.skip': 'الانتقال إلى المحتوى', 'a11y.nav': 'أقسام الصفحة', 'a11y.menu': 'القائمة', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء', 'foot.rights': 'جميع الحقوق محفوظة',
+        'bk.today': 'اليوم', 'bk.tomorrow': 'غدًا', 'bk.prevM': 'الشهر السابق', 'bk.nextM': 'الشهر التالي', 'bk.qname': 'الاسم', 'bk.edit': 'تعديل', 'bk.next': 'التالي', 'bk.back': 'السابق', 'bk.close': 'إغلاق', 'bk.finish': 'تم', 'bk.cal': 'إضافة إلى التقويم' },
+      en: { 'a11y.skip': 'Skip to content', 'a11y.nav': 'Page sections', 'a11y.menu': 'Menu', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss', 'foot.rights': 'All rights reserved',
+        'bk.today': 'Today', 'bk.tomorrow': 'Tomorrow', 'bk.prevM': 'Previous month', 'bk.nextM': 'Next month', 'bk.qname': 'Name', 'bk.edit': 'Change', 'bk.next': 'Next', 'bk.back': 'Back', 'bk.close': 'Close', 'bk.finish': 'Done', 'bk.cal': 'Add to calendar' }
+    };
+    const WHATSAPP = '96599099206';
+    const I18N = {
+      ar: Object.assign({}, WORDS.ar, {
+        'brand': 'أطياب الكويت', 'meta.title': 'أطياب الكويت | عطور أصلية قديمة ونادرة', 'meta.description': 'متجر كويتي للعطور الأصلية القديمة والنادرة. تصفّح العطور بحسب سنة صدورها من 1913 إلى 2017، واطلب ما يناسبك ليصل إلى باب منزلك.',
+        'nav.shop': 'المتجر', 'nav.order': 'الطلب والتواصل', 'mine.open': 'طلباتي',
+        'hero.h': 'عطور أصلية قديمة ونادرة في الكويت', 'hero.p': 'اختر سنة، وشاهد العطر الذي صدر فيها.', 'time.prev': 'العطر الأقدم', 'time.next': 'العطر الأحدث', 'time.rail': 'سنوات الصدور',
+        'born.l': 'هل تبحث عن هدية؟ اكتب سنة الميلاد', 'born.go': 'اعرض الأقرب', 'born.bad': 'اكتب سنة من أربعة أرقام، بين 1900 و' + new Date().getFullYear() + '.',
+        'shop.h': 'كل العطور', 'shop.p': 'الأسعار الظاهرة نشرها المتجر على إنستغرام. وما لم يُنشر سعره يخبرك المتجر بسعره قبل الدفع.', 'shop.filter': 'التصنيف', 'shop.sort': 'الترتيب', 'sort.0': 'من الأقدم إلى الأحدث', 'sort.1': 'السعر: من الأقل', 'sort.2': 'السعر: من الأعلى',
+        'f.all': 'الكل', 'f.w': 'للنساء', 'f.m': 'للرجال', 'f.u': 'للنساء والرجال', 'f.o': 'دهن العود', 'add': 'أضف إلى الحقيبة', 'ask': 'السعر عند التأكيد', 'see': 'المكونات والتفاصيل',
+        'view.t': 'العطر', 'view.house': 'الدار', 'view.year': 'سنة الصدور', 'view.size': 'الحجم', 'view.for': 'الفئة', 'view.nose': 'صانع العطر', 'n.t': 'المقدمة', 'n.h': 'القلب', 'n.b': 'القاعدة', 'less': 'تقليل الكمية', 'plus': 'زيادة الكمية',
+        'bag.t': 'الحقيبة', 'bag.none': 'حقيبتك فارغة.', 'bag.go': 'تصفّح العطور', 'bag.total': 'المجموع', 'bag.known': 'مجموع ما نُشر سعره', 'bag.out': 'إتمام الطلب', 'bag.rm': 'حذف',
+        'order.h': 'متى يُعتمد طلبك؟', 'order.1': 'تختار العطور وتكتب عنوانك وموعد التوصيل المناسب.', 'order.2': 'يراجع المتجر توفّر القطع، ثم يرسل إليك رابط الدفع.', 'order.3': 'يُعتمد الطلب بعد الدفع، ويخرج للتوصيل.',
+        'find.tel': 'الهاتف', 'find.wa': 'واتساب', 'find.waT': 'اسأل عن عطر لا تجده هنا', 'find.ig': 'إنستغرام', 'wa.msg': 'السلام عليكم، أبحث عن عطر لم أجده في الموقع.',
+        'bk.title': 'إتمام الطلب', 'bk.steps': 'خطوات الطلب', 'bk.s1': 'العنوان', 'bk.s2': 'الموعد', 'bk.s3': 'بياناتك', 'bk.q1': 'أين نوصل طلبك؟', 'bk.area': 'المنطقة', 'bk.areaPh': 'مثلًا: السالمية', 'bk.block': 'القطعة والشارع والمنزل', 'bk.blockPh': 'مثلًا: قطعة 5، شارع 12، منزل 8', 'bk.qday': 'في أي يوم؟', 'bk.qtime': 'في أي ساعة؟', 'bk.phone': 'رقم الهاتف', 'bk.note': 'ملاحظة على الطلب (اختياري)', 'bk.notePh': 'مثلًا: الطلب هدية، والرجاء تغليفه',
+        'bk.summary': 'ملخص الطلب', 'bk.send': 'إرسال الطلب', 'bk.demo': 'بعد الإطلاق يراجع المتجر توفّر القطع، ثم يرسل إليك رابط الدفع. لا يشمل المجموع رسوم التوصيل إن وُجدت. هذا نموذج تجريبي: يُحفظ الطلب على جهازك فقط، ولا يصل إلى المتجر قبل إطلاق الموقع رسميًا. لا يُطلب منك أي دفع هنا.', 'bk.sample': 'الأوقات المعروضة أمثلة، إلى أن يؤكد المتجر أوقات التوصيل.',
+        'bk.errA': 'اكتب المنطقة والعنوان.', 'bk.errDay': 'اختر اليوم والساعة.', 'bk.errTime': 'اختر الساعة.', 'bk.errName': 'اكتب اسمك.', 'bk.errPhone': 'اكتب رقم هاتف كويتيًا صحيحًا من 8 أرقام.',
+        'bk.doneT': 'حُفظ طلبك', 'bk.mineT': 'طلباتك من أطياب الكويت', 'bk.keep': 'الإبقاء على الطلب', 'bk.ref': 'رقم الطلب', 'bk.change': 'تغيير الموعد', 'bk.cancel': 'إلغاء الطلب', 'bk.sure': 'اضغط مرة أخرى لتأكيد الإلغاء', 'bk.gone': 'أُلغي الطلب'
+      }),
+      en: Object.assign({}, WORDS.en, {
+        'brand': 'Atyab Alkuwait', 'meta.title': 'Atyab Alkuwait | Original vintage and rare perfumes', 'meta.description': 'A Kuwaiti shop for original vintage and rare perfumes. Browse them by launch year, from 1913 to 2017, and have your order delivered to your door.',
+        'nav.shop': 'Shop', 'nav.order': 'Ordering and contact', 'mine.open': 'My orders',
+        'hero.h': 'Original vintage and rare perfumes in Kuwait', 'hero.p': 'Pick a year and see the perfume that came out in it.', 'time.prev': 'Older perfume', 'time.next': 'Newer perfume', 'time.rail': 'Launch years',
+        'born.l': 'Looking for a gift? Enter a birth year', 'born.go': 'Show the closest', 'born.bad': 'Enter a four-digit year between 1900 and ' + new Date().getFullYear() + '.',
+        'shop.h': 'All perfumes', 'shop.p': 'Prices shown were published by the shop on Instagram. Where none was published, the shop tells you the price before you pay.', 'shop.filter': 'Category', 'shop.sort': 'Sort by', 'sort.0': 'Oldest to newest', 'sort.1': 'Price: low to high', 'sort.2': 'Price: high to low',
+        'f.all': 'All', 'f.w': 'Women', 'f.m': 'Men', 'f.u': 'Unisex', 'f.o': 'Oud oil', 'add': 'Add to bag', 'ask': 'Price on confirmation', 'see': 'Notes and details',
+        'view.t': 'Perfume', 'view.house': 'House', 'view.year': 'Launched', 'view.size': 'Size', 'view.for': 'For', 'view.nose': 'Perfumer', 'n.t': 'Top', 'n.h': 'Heart', 'n.b': 'Base', 'less': 'One fewer', 'plus': 'One more',
+        'bag.t': 'Bag', 'bag.none': 'Your bag is empty.', 'bag.go': 'Browse the perfumes', 'bag.total': 'Total', 'bag.known': 'Total of published prices', 'bag.out': 'Checkout', 'bag.rm': 'Remove',
+        'order.h': 'When is your order confirmed?', 'order.1': 'You choose the perfumes, then enter your address and a delivery time.', 'order.2': 'The shop checks the bottles are available and sends you a payment link.', 'order.3': 'Once you pay, the order is confirmed and goes out for delivery.',
+        'find.tel': 'Phone', 'find.wa': 'WhatsApp', 'find.waT': 'Ask about a perfume you can’t find here', 'find.ig': 'Instagram', 'wa.msg': 'Hello, I am looking for a perfume I could not find on the site.',
+        'bk.title': 'Checkout', 'bk.steps': 'Order steps', 'bk.s1': 'Address', 'bk.s2': 'Time', 'bk.s3': 'Details', 'bk.q1': 'Where should we deliver?', 'bk.area': 'Area', 'bk.areaPh': 'For example: Salmiya', 'bk.block': 'Block, street and house', 'bk.blockPh': 'For example: block 5, street 12, house 8', 'bk.qday': 'Which day?', 'bk.qtime': 'What time?', 'bk.phone': 'Phone number', 'bk.note': 'Note on the order (optional)', 'bk.notePh': 'For example: it is a gift, please wrap it',
+        'bk.summary': 'Order summary', 'bk.send': 'Send order', 'bk.demo': 'After launch, the shop checks availability, then sends you a payment link. Any delivery fee is not included in the total. This is a concept: the order is saved on your device only and does not reach the shop until the site goes live. No payment is taken here.', 'bk.sample': 'These times are samples until the shop confirms its delivery hours.',
+        'bk.errA': 'Enter the area and address.', 'bk.errDay': 'Choose a day and a time.', 'bk.errTime': 'Choose a time.', 'bk.errName': 'Enter your name.', 'bk.errPhone': 'Enter a valid 8-digit Kuwaiti phone number.',
+        'bk.doneT': 'Your order is saved', 'bk.mineT': 'Your Atyab Alkuwait orders', 'bk.keep': 'Keep it', 'bk.ref': 'Order number', 'bk.change': 'Change the time', 'bk.cancel': 'Cancel order', 'bk.sure': 'Tap again to cancel', 'bk.gone': 'Order cancelled'
+      })
+    };
+    const kwd = (n) => (LG() === 'ar' ? count(n, 'دينار كويتي واحد', 'ديناران كويتيان', 'دنانير كويتية', 'دينارًا كويتيًا', 'دينار كويتي') : 'KWD ' + n.toLocaleString('en-US'));
+    const DIM = { air: [760, 897], amarige: [760, 768], boucheron: [800, 806], cabochard: [760, 839], dali: [760, 661], femme: [760, 873], fidji: [760, 770], fiole: [800, 952], giorgio: [760, 760], halston: [760, 817], iris: [440, 930], jil: [525, 610], jontue: [800, 911], magie: [700, 714], organza: [375, 784], oud: [530, 580], paloma: [800, 800], paris: [900, 573], passion: [760, 765], plaisir: [760, 930], private: [700, 960], quelques: [800, 859], safari: [800, 807], samba: [760, 805], scherrer: [640, 960], tabu: [760, 760], tresor: [760, 849], tribu: [800, 811], volupte: [760, 887] };
+    /* id, year (0 = not confirmed), price in KWD (null = not published), house, name, for, size, tint, photo type, text ar, text en, [top, heart, base] ar, same en, perfumer.
+       Prices and notes come from the shop's own captions; the launch years come from the captions or a published list of perfumes (see research/brief.md). */
+    const GOODS = [
+      ['quelques', 1913, 33, 'Houbigant', 'Quelques Fleurs l’Original', 'w', 0, '#EFD9DC', 1, 'من أقدم العطور الزهرية التي ما زالت تُطلب إلى اليوم.', 'One of the oldest floral perfumes still in demand today.', ['زهر البرتقال، الطرخون، البرغموت، الليمون', 'مسك الروم، الأوركيد، الليلك، الياسمين، زنبق الوادي، الورد، البنفسج', 'خشب الصندل، التونكا، العنبر، المسك، العسل، الفانيليا'], ['orange blossom, tarragon, bergamot, lemon', 'tuberose, orchid, lilac, jasmine, lily of the valley, rose, violet', 'sandalwood, tonka, amber, musk, honey, vanilla']],
+      ['tabu', 1932, null, 'Dana', 'Tabu', 'w', '89 ml', '#E9D3BF', 0, 'كولونيا بخاخة في علبة فضية تحمل شارة حمراء.', 'A cologne spray in a silver box with a red label.', 0, 0, 'Jean Carles'],
+      ['femme', 1944, null, 'Rochas', 'Femme', 'w', '100 ml', '#F0D2B8', 0, 'زجاجة منحنية بلون العنبر وعلبة سوداء منقوشة.', 'A curved amber bottle with an embossed black box.', 0, 0, 'Edmond Roudnitska'],
+      ['air', 1948, null, 'Nina Ricci', 'L’Air du Temps', 'w', 0, '#E9E3D2', 1, 'الزجاجة المعروفة بغطاء الحمامتين.', 'The bottle known for its pair of doves on the stopper.', 0, 0, 'Francis Fabron'],
+      ['cabochard', 1959, 31, 'Grès', 'Cabochard', 'u', '100 ml', '#EDE3A9', 0, 'عطر مركّز انقطع من أسواق الخليج، ثم عاد إلى المتجر.', 'A concentrated perfume that had left the Gulf market, now back in the shop.', ['الطرخون، اليوسفي، الميرمية، الهيل، الجالبانوم', 'الورد، الياسمين، اليلانغ، السوسن، إبرة الراعي', 'طحلب البلوط، نجيل الهند، الباتشولي، الجلد، العنبر، خشب الصندل'], ['tarragon, mandarin, clary sage, cardamom, galbanum', 'rose, jasmine, ylang-ylang, iris, geranium', 'oakmoss, vetiver, patchouli, leather, amber, sandalwood'], 'Bernard Chant'],
+      ['fidji', 1966, null, 'Guy Laroche', 'Fidji', 'w', '50 ml', '#F3E3A6', 0, 'أو دو بارفان بخاخ في علبته الأصلية.', 'Eau de parfum spray in its original box.', 0, 0, 'Joséphine Catapano'],
+      ['private', 1973, 34, 'Estée Lauder', 'Private Collection', 'w', '50 ml', '#E8D3A2', 1, 'عطر زهري عشبي في زجاجة كلاسيكية بغطاء ذهبي.', 'A green floral in a classic bottle with a gold cap.', 0, 0, 'Vincent Marcello'],
+      ['scherrer', 1979, 26, 'Jean-Louis Scherrer', 'Scherrer', 'w', '100 ml', '#DCC6A8', 1, 'عطر شيبر زهري يمتاز بثباته، من دار أزياء جان لوي شيرير.', 'A long-lasting floral chypre from the fashion house of Jean-Louis Scherrer.', ['الياقوتية، القرفة الصينية، البنفسج، الألدهيدات، نفحات خضراء', '', ''], ['hyacinth, cassia, violet, aldehydes, green notes', '', '']],
+      ['jil', 1981, 28, 'Jil Sander', 'Jil Sander Man', 'm', '125 ml', '#D9CBDD', 0, 'عطر خشبي للرجال، عُرف في المنطقة منذ عقود.', 'A woody perfume for men, known in the region for decades.', ['الزعتر، الميرمية، الليمون، الريحان', 'القرنفل، إبرة الراعي، القرفة، الباتشولي', 'جوزة الطيب، طحلب البلوط، خشب الأرز، اللابدانوم'], ['thyme, sage, lemon, basil', 'carnation, geranium, cinnamon, patchouli', 'nutmeg, oakmoss, cedar, labdanum']],
+      ['giorgio', 1981, null, 'Giorgio Beverly Hills', 'Giorgio', 'w', 0, '#F2DC9C', 0, 'العلبة المخططة بالأصفر والأبيض مع زجاجتها المنحنية.', 'The yellow and white striped box with its curved bottle.', 0, 0, 'Francis Camail'],
+      ['paloma', 1984, 33, 'Paloma Picasso', 'Paloma Picasso', 'u', 0, '#F2B9AE', 0, 'عطر شيبر في زجاجة سوداء بيضاوية وعلبة حمراء.', 'A chypre in an oval black bottle and a red box.', ['القرنفل، الكزبرة، الورد، النيرولي، البرغموت، الليمون', 'الباتشولي، الياسمين، اليلانغ، الميموزا', 'طحلب البلوط، نجيل الهند، خشب الصندل، العنبر، المسك'], ['carnation, coriander, rose, neroli, bergamot, lemon', 'patchouli, jasmine, ylang-ylang, mimosa', 'oakmoss, vetiver, sandalwood, amber, musk'], 'Francis Bocris'],
+      ['passion', 1987, null, 'Elizabeth Taylor', 'Passion', 'w', '74 ml', '#CFC3EA', 0, 'زجاجة بنفسجية بأضلاع حادة وعلبة مزخرفة بالذهب.', 'A sharply cut violet bottle with a gold-patterned box.'],
+      ['boucheron', 1988, 33, 'Boucheron', 'Boucheron', 'w', '100 ml', '#BFCBEA', 0, 'أو دو بارفان من بيت المجوهرات الفرنسي، في زجاجة على شكل خاتم. قوي ومناسب للسهرات.', 'Eau de parfum from the French jeweller, in a bottle shaped like a ring. Strong, and made for evenings.', ['زهر البرتقال، الياسمين، الريحان', 'اليلانغ، مسك الروم، النرجس', 'الجاوي، التونكا، الفانيليا، العنبر، المسك'], ['orange blossom, jasmine, basil', 'ylang-ylang, tuberose, narcissus', 'benzoin, tonka, vanilla, amber, musk']],
+      ['tresor', 1990, null, 'Lancôme', 'Trésor', 'w', '100 ml', '#F6CDAE', 0, 'أو دو بارفان في زجاجة على شكل هرم مقلوب.', 'Eau de parfum in an inverted pyramid bottle.'],
+      ['amarige', 1991, null, 'Givenchy', 'Amarige', 'w', '100 ml', '#F5E08E', 0, 'أو دو تواليت في زجاجة صفراء وعلبة حمراء.', 'Eau de toilette in a yellow bottle and a red box.', 0, 0, 'Dominique Ropion'],
+      ['safari', 1992, 36, 'Ralph Lauren', 'Safari for Men', 'm', '125 ml', '#E6CFAA', 0, 'عطر رجالي تجتمع فيه اللافندر والجلد وخشب الصندل.', 'A men’s perfume that brings lavender, leather and sandalwood together.', ['الألدهيدات، الكزبرة، اللافندر، زهر البرتقال، البرغموت، الليمون', 'السيكلامين، القرفة، الطرخون، الياسمين، الورد', 'الجلد، خشب الصندل، العنبر، الباتشولي، المسك، الأرز'], ['aldehydes, coriander, lavender, orange blossom, bergamot, lemon', 'cyclamen, cinnamon, tarragon, jasmine, rose', 'leather, sandalwood, amber, patchouli, musk, cedar']],
+      ['organza', 1996, 37, 'Givenchy', 'Organza', 'w', 0, '#EBC29A', 1, 'عطر زهري شرقي دافئ، يجمع البرتقال والأزهار البيضاء والفانيليا.', 'A warm floral oriental of orange, white flowers and vanilla.', ['البرتقال', 'الغاردينيا، مسك الروم، الياسمين', 'الفانيليا'], ['orange', 'gardenia, tuberose, jasmine', 'vanilla'], 'Sophie Labbé'],
+      ['paris', 2004, 32, 'Nina Ricci', 'Love in Paris', 'w', '50 ml', '#DDD0EE', 0, 'عطر زهري فاكهي في علبة بنفسجية.', 'A fruity floral in a violet box.', ['الفاوانيا، الخوخ، الكمثرى، الموز، الورد، البرغموت', 'المشمش، الياسمين، الينسون، البنفسج', 'المسك، الأخشاب'], ['peony, peach, pear, banana, rose, bergamot', 'apricot, jasmine, anise, violet', 'musk, woods'], 'Aurélien Guichard'],
+      ['iris', 2017, 58, 'Boucheron', 'Iris de Syracuse', 'u', '125 ml', '#C9CDF0', 1, 'أو دو بارفان زهري خشبي للنساء والرجال.', 'A floral, woody eau de parfum for women and men.', ['اليوسفي، الكمثرى، الفلفل', 'السوسن، الياسمين، الهيليوتروب', 'الباتشولي، الفانيليا، المسك الأبيض'], ['mandarin, pear, pepper', 'iris, jasmine, heliotrope', 'patchouli, vanilla, white musk'], 'Nathalie Lorson'],
+      ['fiole', 0, 41, 'J. Casanova', 'Fiole', 'u', 0, '#E4D8BE', 0, 'من العطور القديمة النادرة: زجاجة سوداء منقوشة في علبة مبطّنة، بكمية محدودة جدًا.', 'A rare vintage perfume: an engraved black bottle in a lined case, in very limited stock.', ['الأزهار، الألدهيدات', 'القرنفل، اليلانغ، الياسمين، الورد', 'العنبر، المسك، خشب الصندل، الباتشولي'], ['florals, aldehydes', 'carnation, ylang-ylang, jasmine, rose', 'amber, musk, sandalwood, patchouli']],
+      ['plaisir', 0, 34, 'J. Casanova', 'Plaisir', 'w', 0, '#EEE6A8', 0, 'عطر فاكهي مرح في زجاجة مضلّعة يعلوها غطاء منحوت.', 'A cheerful fruity perfume in a fluted bottle with a sculpted stopper.', ['الخوخ، البرقوق، البرتقال، اليوسفي', 'الميموزا، مسك الروم، الغاردينيا، الأكاسيا', 'المسك، خشب الصندل، الفانيليا، العنبر، الأرز'], ['peach, plum, orange, mandarin', 'mimosa, tuberose, gardenia, acacia', 'musk, sandalwood, vanilla, amber, cedar']],
+      ['tribu', 0, 42, 'Benetton', 'Tribù', 'w', '100 ml', '#E2D3A2', 0, 'زجاجة بلونين يعلوها غطاء كروي بلون النبيذ.', 'A two-tone bottle with a round, wine-coloured stopper.'],
+      ['jontue', 0, 32, 'Revlon', 'Jontue', 'w', 0, '#F2CBD3', 0, 'كولونيا بخاخة في علبة مزهّرة باللونين الوردي والأبيض.', 'A cologne spray in a pink and white flowered box.'],
+      ['magie', 0, 28, 'Lancôme', 'Magie Noire', 'w', 0, '#E3D2C4', 0, 'أو دو تواليت في زجاجة بغطاء أسود.', 'Eau de toilette in a black-capped bottle.'],
+      ['samba', 0, null, 'Perfumer’s Workshop', 'Samba', 'w', '100 ml', '#BCC4F2', 0, 'زجاجة زرقاء بطبقات متدرجة وعلبة سوداء مرقّطة.', 'A tiered blue bottle with a dotted black box.'],
+      ['volupte', 0, null, 'Oscar de la Renta', 'Volupté', 'w', '100 ml', '#CFE0C6', 0, 'أو دو تواليت في زجاجة بغطاء أخضر.', 'Eau de toilette in a green-capped bottle.'],
+      ['halston', 0, null, 'Halston', 'Halston', 'w', '100 ml', '#F1C9A9', 0, 'كولونيا بخاخة في زجاجة بغطاء عاجي منحنٍ.', 'A cologne spray with a curved ivory stopper.'],
+      ['dali', 0, null, 'Salvador Dalí', 'Dalí', 'w', 0, '#EFCFC2', 0, 'زجاجة على شكل شفتين وأنف، من عالم سلفادور دالي.', 'A bottle shaped like lips and a nose, from Salvador Dalí’s world.'],
+      ['oud', 0, 32, 0, 0, 'o', 0, '#D4C6D8', 1, 'دهن عود هندي قديم، يمتاز بثباته وفوحانه، ويناسب ليالي الأعراس والمناسبات.', 'Aged Indian oud oil with strong projection and staying power, suited to weddings and occasions.']
+    ].map(([id, y, p, house, name, k, ml, tint, ph, ar, en, nar, nen, nose]) => ({ id, y, p, house, name, k, ml, tint, ph, d: { ar, en }, notes: nar ? { ar: nar, en: nen } : null, nose, s: id === 'oud' ? [['ربع تولة', 'Quarter tola', 32], ['تولة كاملة', 'Full tola', 120]] : null }));
+    const good = (id) => GOODS.find((g) => g.id === id), OUD = ['دهن عود هندي قديم', 'Aged Indian oud oil'];
+    const plain = (g) => g.name || both(...OUD), nameOf = (g) => (g.name ? '<bdi lang="en">' + esc(g.name) + '</bdi>' : both(...OUD));
+    const houseOf = (g) => (g.house ? '<bdi lang="en">' + esc(g.house) + '</bdi>' : both('دهن عود', 'Oud oil')), mlOf = (v) => (v ? both(v.replace(' ml', ' مل'), v) : '');
+    const priceTag = (g) => (g.p === null ? T('ask') : (g.s ? both('من ', 'from ') : '') + kwd(g.p));
+    const pic = (g, extra) => '<img src="assets/img/' + g.id + '.jpg" width="' + DIM[g.id][0] + '" height="' + DIM[g.id][1] + '" ' + (extra || 'alt=""') + '>';
+    /* A bag line is [product id, size index, quantity] */
+    const each = (l) => { const g = good(l[0]); return g.s ? g.s[l[1]][2] : g.p; };
+    const sizeOf = (l) => { const g = good(l[0]); return g.s ? both(g.s[l[1]][0], g.s[l[1]][1]) : mlOf(g.ml); };
+    const known = (b) => b.reduce((t, l) => t + (each(l) || 0) * l[2], 0), unknown = (b) => b.reduce((t, l) => t + (each(l) === null ? l[2] : 0), 0), pieces = (b) => b.reduce((t, l) => t + l[2], 0);
+    const totalLine = (b) => { const u = unknown(b), k = known(b); return { label: T(u && k ? 'bag.known' : 'bag.total'), value: k ? kwd(k) : T('ask'), note: u && k ? both('يؤكد المتجر سعر ' + count(u, 'قطعة واحدة', 'قطعتين', 'قطع', 'قطعة', 'قطعة') + ' قبل الدفع.', 'The shop confirms the price of ' + (u === 1 ? '1 item' : u + ' items') + ' before you pay.') : '' }; };
+    let BAG = []; try { BAG = (JSON.parse(localStorage.getItem('atyab-bag')) || []).filter((l) => good(l[0]) && l[2] > 0 && (good(l[0]).s ? good(l[0]).s[l[1]] : l[1] === 0)); } catch (e) {}
+    const setBag = (b) => { BAG = b.filter((l) => l[2] > 0); try { localStorage.setItem('atyab-bag', JSON.stringify(BAG)); } catch (e) {} document.dispatchEvent(new Event('bag')); };
+    const addTo = (id, s, n) => { const b = BAG.map((l) => l.slice()), l = b.find((x) => x[0] === id && x[1] === s); l ? (l[2] = Math.min(20, l[2] + n)) : b.push([id, s, n]); setBag(b); };
+    const STILL = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    (function () {
+      const $ = (id) => document.getElementById(id), view = $('view'), bag = $('bag'), X = '<button type="button" class="x" data-x aria-label="';
+      const ICON = '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+
+      /* ---------- THE YEARS: digits roll, the bottle glides in with a puff of mist, the page takes its colour ---------- */
+      const YEARS = GOODS.filter((g) => g.y);
+      const stage = $('stage'), hero = document.querySelector('.hero'), rail = $('rail'); let at = 0, timer = 0, held = false;
+      $('year').innerHTML = [0, 1, 2, 3].map((i) => '<span><i style="transition-delay:' + i * 90 + 'ms">' + [...'0123456789'].map((n) => '<b>' + n + '</b>').join('') + '</i></span>').join('');
+      const roll = (y) => [...String(y)].forEach((n, i) => { $('year').children[i].firstElementChild.style.transform = 'translateY(-' + n * 10 + '%)'; });
+      const spray = () => { if (STILL()) return; const m = $('mist'); m.classList.remove('go'); m.innerHTML = Array.from({ length: 16 }, (_, i) => '<i style="--x:' + Math.round(Math.cos(i * 0.8) * (70 + i * 9)) + 'px;--y:' + Math.round(-30 - Math.abs(Math.sin(i * 1.7)) * 120) + 'px;--l:' + i * 28 + 'ms"></i>').join(''); void m.offsetWidth; m.classList.add('go'); };
+      const info = () => {
+        const g = YEARS[at];
+        $('now').innerHTML = '<h2>' + nameOf(g) + '</h2><p>' + houseOf(g) + both('، ', ', ') + g.y + '</p><p class="p">' + priceTag(g) + '</p><button type="button" class="btn btn-primary" data-see="' + g.id + '" aria-label="' + esc(T('see') + ': ' + plain(g)) + '">' + both('التفاصيل', 'Details') + '</button>';
+        rail.innerHTML = YEARS.map((x, i) => '<button type="button" data-year-at="' + i + '" aria-pressed="' + (i === at) + '" aria-label="' + x.y + ' ' + esc(plain(x)) + '">' + x.y + '</button>').join('');
+        document.querySelectorAll('[data-step]').forEach((b) => { b.disabled = +b.dataset.step < 0 ? at === 0 : at === YEARS.length - 1; });
+      };
+      const centre = (smooth) => { const b = rail.children[at], r = rail.getBoundingClientRect(), q = b.getBoundingClientRect(); rail.scrollBy({ left: q.left + q.width / 2 - r.left - r.width / 2, behavior: smooth && !STILL() ? 'smooth' : 'auto' }); };
+      const show = (i, first) => {
+        const focus = document.activeElement && document.activeElement.dataset.yearAt, left = rail.scrollLeft, dir = (i > at ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1); at = i;
+        const g = YEARS[at], box = $('shot'), fig = document.createElement('figure');
+        [...box.children].forEach((o) => { o.className = 'out' + (o.dataset.ph ? ' ph' : ''); o.style.setProperty('--d', dir); setTimeout(() => o.remove(), 430); });
+        if (g.ph) fig.dataset.ph = 1; fig.className = 'in' + (g.ph ? ' ph' : ''); fig.style.setProperty('--d', dir); fig.innerHTML = pic(g, 'alt="' + esc(plain(g)) + '"' + (first ? ' fetchpriority="high"' : '')); box.append(fig);
+        hero.style.setProperty('--stage', g.tint); roll(g.y); info(); rail.scrollLeft = left; centre(!first); if (focus !== undefined && focus !== null) rail.children[at].focus({ preventScroll: true });
+        if (!first) spray(); [at - 1, at + 1].forEach((n) => { if (YEARS[n]) new Image().src = 'assets/img/' + YEARS[n].id + '.jpg'; });
+      };
+      const hold = () => { held = true; clearInterval(timer); };
+      const go = (i) => { hold(); if (i >= 0 && i < YEARS.length && i !== at) show(i); };
+      rail.addEventListener('click', (e) => { const b = e.target.closest('[data-year-at]'); if (b) go(+b.dataset.yearAt); });
+      document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => go(at + +b.dataset.step)));
+      let sx = null; stage.addEventListener('pointerdown', (e) => { sx = e.clientX; }); addEventListener('pointerup', (e) => { if (sx === null) return; const d = (e.clientX - sx) * (document.documentElement.dir === 'rtl' ? -1 : 1); sx = null; if (Math.abs(d) > 40) go(at + (d < 0 ? 1 : -1)); });
+      ['pointerdown', 'focusin', 'keydown'].forEach((v) => hero.addEventListener(v, hold));
+      $('born').addEventListener('submit', (e) => {
+        e.preventDefault(); const raw = $('by').value.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632), y = +raw, out = $('borna');
+        if (!/^\d{4}$/.test(raw) || y < 1900 || y > new Date().getFullYear()) { out.textContent = T('born.bad'); $('by').setAttribute('aria-invalid', 'true'); return; }
+        $('by').removeAttribute('aria-invalid'); const i = YEARS.reduce((b, g, n) => (Math.abs(g.y - y) < Math.abs(YEARS[b].y - y) ? n : b), 0), g = YEARS[i]; go(i);
+        out.innerHTML = g.y === y ? both('صدر ' + nameOf(g) + ' في السنة نفسها.', nameOf(g) + ' came out that very year.') : both('الأقرب إلى ' + y + ' هو ' + nameOf(g) + '، وقد صدر عام ' + g.y + '.', 'The closest to ' + y + ' is ' + nameOf(g) + ', launched in ' + g.y + '.');
+      });
+      roll(new Date().getFullYear()); show(0, true);
+      if (!STILL()) timer = setInterval(() => { if (held || document.hidden || scrollY > 500 || !$('booking').hidden || view.open || bag.open) return; show((at + 1) % YEARS.length); }, 4200);
+
+      /* ---------- SHOP ---------- */
+      let kind = 'all', sort = '0', all = false;
+      const list = () => { const l = GOODS.filter((g) => kind === 'all' || g.k === kind); return sort === '0' ? l.slice().sort((a, b) => (a.y || 9999) - (b.y || 9999)) : l.slice().sort((a, b) => (a.p === null) - (b.p === null) || (sort === '1' ? a.p - b.p : b.p - a.p)); };
+      const seen = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('is-in'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      const shop = () => {
+        const had = document.activeElement && document.activeElement.dataset.f, l = list(), cut = !all && l.length > 14 ? l.slice(0, 12) : l;
+        $('tabs').innerHTML = ['all', 'w', 'm', 'u', 'o'].map((k) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (k === kind) + '">' + T('f.' + k) + '</button>').join(''); if (had) $('tabs').querySelector('[data-f="' + had + '"]').focus({ preventScroll: true });
+        $('sort').innerHTML = ['0', '1', '2'].map((v) => '<option value="' + v + '"' + (v === sort ? ' selected' : '') + '>' + T('sort.' + v) + '</option>').join('');
+        $('goods').innerHTML = cut.map((g, i) => '<article class="good' + (g.ph ? ' photo' : '') + '" style="--t:' + g.tint + ';--l:' + (i % 4) * 90 + 'ms"><button type="button" class="see" data-see="' + g.id + '"><span class="im' + (g.ph ? ' ph' : '') + '">' + (g.y ? '<span class="y">' + g.y + '</span>' : '') + pic(g, 'loading="lazy" alt=""') + '</span><span class="n">' + nameOf(g) + '</span><small>' + houseOf(g) + (g.ml ? both('، ', ', ') + mlOf(g.ml) : '') + '</small></button><p class="p">' + priceTag(g) + '</p><button type="button" class="btn btn-ghost" data-add="' + g.id + '" aria-label="' + esc(T('add') + ': ' + plain(g)) + '">' + T('add') + '</button></article>').join('');
+        [...$('goods').children].forEach((x) => seen.observe(x));
+        $('more').parentElement.hidden = cut.length === l.length; $('more').textContent = both('عرض العطور كلها (' + l.length + ')', 'Show all ' + l.length + ' perfumes');
+      };
+      $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { kind = b.dataset.f; all = false; shop(); } });
+      $('sort').addEventListener('change', (e) => { sort = e.target.value; shop(); });
+      $('more').addEventListener('click', () => { all = true; shop(); $('goods').children[12].querySelector('button').focus({ preventScroll: true }); });
+      const way = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('is-in'); way.disconnect(); } }), { rootMargin: '0px 0px -12% 0px' }); way.observe($('way'));
+
+      /* ---------- PERFUME ---------- */
+      let v = null;
+      const TIER = [['t', '46%'], ['h', '73%'], ['b', '100%']];
+      const product = (go) => {
+        const g = good(v.id), l = [v.id, v.s, v.n], p = each(l), had = document.activeElement && document.activeElement.dataset.v, row = (k, x) => (x ? '<div><dt>' + T(k) + '</dt><dd>' + x + '</dd></div>' : '');
+        const notes = g.notes ? TIER.map((t, i) => [t, g.notes[LG()][i], i]).filter((x) => x[1]) : [];
+        view.innerHTML = X + esc(T('bk.close')) + ICON + '<div class="pv" style="--t:' + g.tint + '"><div class="pv-i' + (g.ph ? ' ph' : '') + '">' + pic(g, 'alt="' + esc(plain(g)) + '"') + '</div><div class="pv-t"><h2>' + nameOf(g) + '</h2><p>' + g.d[LG()] + '</p><p class="p">' + (p === null ? T('ask') : kwd(p)) + '</p>' +
+          (g.s ? '<div class="tabs" role="group" aria-label="' + T('view.size') + '">' + g.s.map((s, i) => '<button type="button" class="chip" data-v="s' + i + '" aria-pressed="' + (i === v.s) + '">' + both(s[0], s[1]) + '</button>').join('') + '</div>' : '') +
+          (notes.length ? '<ul class="pyr' + (go ? ' go' : '') + '">' + notes.map(([t, x, i]) => '<li style="--w:' + (notes.length === 1 ? '100%' : t[1]) + ';--c:color-mix(in oklab, ' + g.tint + ', #fff ' + (55 - i * 25) + '%)"><b>' + T('n.' + t[0]) + '</b>' + x + '</li>').join('') + '</ul>' : '') +
+          '<dl>' + row('view.house', g.house && houseOf(g)) + row('view.year', g.y) + row('view.size', !g.s && mlOf(g.ml)) + row('view.for', g.k === 'o' ? '' : T('f.' + g.k)) + row('view.nose', g.nose && '<bdi lang="en">' + g.nose + '</bdi>') + '</dl>' +
+          '<div class="pv-add"><span class="qty"><button type="button" data-v="-" aria-label="' + T('less') + '">−</button><b aria-live="polite">' + v.n + '</b><button type="button" data-v="+" aria-label="' + T('plus') + '">+</button></span><button type="button" class="btn btn-primary" data-v="add">' + T('add') + '</button></div></div></div>';
+        if (had) view.querySelector('[data-v="' + had + '"]')?.focus();
+      };
+      view.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; const a = b.dataset.v; if (a === 'add') { view.close(); addTo(v.id, v.s, v.n); openBag(); return; } if (a === '+') v.n = Math.min(20, v.n + 1); else if (a === '-') v.n = Math.max(1, v.n - 1); else v.s = +a[1]; product(); });
+
+      /* ---------- BAG ---------- */
+      const draw = () => {
+        const n = pieces(BAG); document.querySelectorAll('[data-bag]').forEach((b) => { b.textContent = T('bag.t') + (n ? ' (' + n + ')' : ''); });
+        const f = document.activeElement && bag.contains(document.activeElement) && document.activeElement.dataset.q, t = totalLine(BAG);
+        bag.innerHTML = '<div class="bag-h"><h2>' + T('bag.t') + '</h2>' + X + esc(T('bk.close')) + ICON + '</div><div class="bag-l">' + (BAG.length ? '<ul>' + BAG.map((l, i) => { const g = good(l[0]), p = each(l); return '<li>' + pic(g) + '<div><h3>' + nameOf(g) + '</h3><p>' + (sizeOf(l) ? sizeOf(l) + ' · ' : '') + (p === null ? T('ask') : kwd(p * l[2])) + '</p><div class="r"><span class="qty"><button type="button" data-q="' + i + '-" aria-label="' + esc(T('less') + ': ' + plain(g)) + '">−</button><b>' + l[2] + '</b><button type="button" data-q="' + i + '+" aria-label="' + esc(T('plus') + ': ' + plain(g)) + '">+</button></span><button type="button" class="link" data-q="' + i + 'x" aria-label="' + esc(T('bag.rm') + ': ' + plain(g)) + '">' + T('bag.rm') + '</button></div></div></li>'; }).join('') + '</ul>' : '<div class="none"><p>' + T('bag.none') + '</p><button type="button" class="btn btn-ghost" data-shop>' + T('bag.go') + '</button></div>') + '</div>' +
+          (BAG.length ? '<div class="bag-f"><p class="t"><span>' + t.label + '</span><span>' + t.value + '</span></p>' + (t.note ? '<p class="hint">' + t.note + '</p>' : '') + '<button type="button" class="btn btn-primary" data-book>' + T('bag.out') + '</button></div>' : '');
+        if (f) (bag.querySelector('[data-q="' + f + '"]') || bag.querySelector('[data-x]')).focus();
+      };
+      const openBag = () => { if (!bag.open) bag.showModal(); };
+      /* The bottle itself flies into the bag */
+      const fly = (btn) => {
+        const im = btn.closest('.good')?.querySelector('img'), to = [...document.querySelectorAll('.site-header [data-bag], .phonebar.on [data-bag]')].find((b) => b.offsetParent !== null || b.closest('.phonebar')); if (!im || !to || STILL() || !im.animate) return;
+        const a = im.getBoundingClientRect(), b = to.getBoundingClientRect(), c = new Image(); c.src = im.src; c.alt = ''; c.className = 'fly'; c.style.left = a.left + a.width / 2 - 45 + 'px'; c.style.top = a.top + a.height / 2 - 52 + 'px'; document.body.append(c);
+        const x = b.left + b.width / 2 - (a.left + a.width / 2), y = b.top + b.height / 2 - (a.top + a.height / 2);
+        const end = () => { c.remove(); to.classList.remove('bump'); void to.offsetWidth; to.classList.add('bump'); }; const m = c.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + x * 0.45 + 'px,' + (y * 0.35 - 70) + 'px) scale(.8) rotate(-8deg)', opacity: 1, offset: 0.5 }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(.16)', opacity: 0.5 }], { duration: 720, easing: 'cubic-bezier(.5,0,.2,1)' }); m.onfinish = end; m.oncancel = end; setTimeout(() => c.remove(), 1200);
+      };
+      bag.addEventListener('click', (e) => {
+        const q = e.target.closest('[data-q]'); if (q) { const b = BAG.map((l) => l.slice()), i = parseInt(q.dataset.q, 10), a = q.dataset.q.slice(-1); b[i][2] = a === 'x' ? 0 : Math.min(20, b[i][2] + (a === '+' ? 1 : -1)); setBag(b); return; }
+        if (e.target.closest('[data-shop]')) { bag.close(); $('shop').scrollIntoView(); } else if (e.target.closest('[data-book]')) bag.close();
+      });
+      [view, bag].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }));
+      document.addEventListener('click', (e) => { const a = e.target.closest('[data-add]'), s = e.target.closest('[data-see]'), b = e.target.closest('[data-bag]');
+        if (a) { fly(a); addTo(a.dataset.add, 0, 1); a.textContent = both('أُضيف ✓', 'Added ✓'); clearTimeout(a.t); a.t = setTimeout(() => { a.textContent = T('add'); }, 1600); } else if (s) { v = { id: s.dataset.see, s: 0, n: 1 }; product(true); view.showModal(); view.scrollTop = 0; } else if (b) { if (b.closest('#menu')) document.querySelector('[data-menu-close]').click(); openBag(); } });
+      document.addEventListener('bag', draw); let once = false; document.addEventListener('langchange', () => { $('borna').textContent = ''; info(); centre(); shop(); draw(); if (view.open) product(); once = true; });
+    })();
+
+    const BK = {
+      key: 'atyab-orders', prefix: 'AT', name: 'Atyab Alkuwait', utc: 3, reach: 30,
+      phone: { re: /^[24569]\d{7}$/, norm: (d) => d.replace(/^(00)?965(?=\d{8}$)/, ''), hint: '9xxxxxxx', test: '99001234' },
+      blank: () => ({ items: [], area: '', addr: '' }), enter: (S) => { S.items = BAG.map((l) => l.slice()); }, saved: () => setBag([]),
+      open: () => true, slots: () => [12, 13, 14, 15, 16, 17, 18, 19, 20, 21], minutes: () => 60, title: (k) => k.items.map((l) => plain(good(l[0])) + ' × ' + l[2]).join(both('، ', ', ')), place: (k) => k.area + both('، ', ', ') + k.addr,
+      steps: [
+        { id: 'way', key: 'bk.s1', ok: (S) => S.items.length > 0 && S.area.trim().length > 2 && S.addr.trim().length > 4, err: () => 'bk.errA',
+          html: (S, H) => H.q('bk.q1') + [['area', 'address-level2'], ['block', 'street-address']].map(([f, ac]) => '<div class="bk-field"><label for="bk-' + f + '">' + T('bk.' + f) + '</label><input id="bk-' + f + '" name="bk-' + f + '" autocomplete="' + ac + '" aria-describedby="bk-err" placeholder="' + esc(T('bk.' + f + 'Ph')) + '" value="' + esc(f === 'area' ? S.area : S.addr) + '"></div>').join(''),
+          change: (t, S) => { S[t.name === 'bk-area' ? 'area' : 'addr'] = t.value; return false; },
+          sum: (k) => { const t = totalLine(k.items); return esc(k.area + both('، ', ', ') + k.addr) + k.items.map((l) => '<span class="bk-line">' + nameOf(good(l[0])) + ' × ' + l[2] + ' <small>· ' + (sizeOf(l) ? sizeOf(l) + ' · ' : '') + (each(l) === null ? T('ask') : kwd(each(l) * l[2])) + '</small></span>').join('') + '<span class="bk-line bk-total">' + t.label + ': ' + t.value + '</span>' + (t.note ? '<span class="bk-line"><small>' + t.note + '</small></span>' : ''); } },
+        { id: 'time', key: 'bk.s2' }, { id: 'you', key: 'bk.s3' }
+      ]
+    };
+
+    /* ---------- BOOKING: finishes here, on the site. At launch, store() posts to the business's own calendar. ---------- */
+    (function () {
+      const box = document.getElementById('booking'), $ = (s) => box.querySelector(s), STEPS = BK.steps, LAST = STEPS.length, AT = STEPS.findIndex((s) => s.id === 'time') + 1;
+      const panel = $('.bk-panel'), body = $('.bk-body'), nav = $('.bk-steps'), err = $('.bk-err'), back = $('[data-bk-back]'), next = $('[data-bk-next]'), final = $('[data-bk-final]'), done = $('[data-bk-done]');
+      nav.style.gridTemplateColumns = 'repeat(' + LAST + ', 1fr)';
+      const pad = (v) => String(v).padStart(2, '0');
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const fmt = (d, o) => new Intl.DateTimeFormat(LG() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', o).format(d);
+      const blank = () => Object.assign({ day: null, time: null, name: '', phone: '', note: '', ref: null }, BK.blank());
+      let S = blank(), step = 1, view = 'flow', opener = null, sure = null, month = null, mem = [], calUrls = [];
+      /* Upcoming bookings on this device, soonest first */
+      const load = () => { let l = mem; try { l = JSON.parse(localStorage.getItem(BK.key)) || []; } catch (e) {} const t = iso(new Date()); return [].concat(l).filter((b) => b && b.day >= t).sort((a, b) => (a.day + pad(a.time)).localeCompare(b.day + pad(b.time))); };
+      const store = (l) => { mem = l; try { l.length ? localStorage.setItem(BK.key, JSON.stringify(l)) : localStorage.removeItem(BK.key); } catch (e) {} mine(); };
+      const mine = () => document.querySelectorAll('[data-mybk]').forEach((b) => { b.hidden = !load().length; });
+
+      const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const slots = (day) => { const n = new Date(), all = BK.slots(S, fromIso(day)); return iso(n) === day ? all.filter((h) => h >= n.getHours() + 2) : all; };
+      const open = (d) => d >= plus(today(), BK.lead || 0) && d <= plus(today(), BK.reach || 60) && BK.open(d, S) && slots(iso(d)).length > 0;
+      const firstDay = () => { for (let i = BK.lead || 0; i <= (BK.reach || 60); i++) if (open(plus(today(), i))) return plus(today(), i); return today(); };
+      const days = () => { const out = []; for (let i = 0; out.length < 14 && i < 40; i++) { const d = plus(today(), i); if (open(d)) out.push(d); } return out; };
+      const timeText = (v) => (((+v + 11) % 12) + 1) + ':00 ' + (LG() === 'ar' ? (+v < 12 ? 'ص' : 'م') : (+v < 12 ? 'am' : 'pm'));
+      const whenText = (k) => fmt(fromIso(k.day), { weekday: 'long', day: 'numeric', month: 'long' }) + (LG() === 'ar' ? '، ' : ', ') + timeText(k.time);
+      const digits = (s) => BK.phone.norm(s.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[^\d]/g, ''));
+      const phoneOk = () => BK.phone.re.test(digits(S.phone));
+      const okTime = () => !!S.day && !!S.time && open(fromIso(S.day)) && slots(S.day).includes(+S.time);
+      const ok = (n) => { const st = STEPS[n - 1]; return st.id === 'time' ? okTime() : st.id === 'you' ? S.name.trim().length > 1 && phoneOk() : st.ok(S); };
+      const reach = (n) => { for (let i = 1; i < n; i++) if (!ok(i)) return false; return true; };
+      const firstOpen = () => { for (let i = 1; i < LAST; i++) if (!ok(i)) return i; return LAST; };
+
+      const opt = (name, value, on, inner, cls, type, off) => '<label class="opt ' + (cls || '') + '"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + inner + '</span></label>';
+      const q = (k, id) => '<p class="bk-q" id="' + (id || 'bk-q') + '" tabindex="-1">' + T(k) + '</p>';
+      const H = { opt, q, fmt };
+      const sum = (edit, k = S) => '<div class="bk-sum"><dl>' + STEPS.map((st, i) => [i + 1, T(st.key), st.id === 'time' ? whenText(k) : st.id === 'you' ? esc(k.name.trim()) + ' · <bdi dir="ltr">' + digits(k.phone) + '</bdi>' : st.sum(k)]).filter((r) => !edit || r[0] !== LAST).map(([n, t, v]) =>
+        '<div><dt>' + t + '</dt><dd>' + v + '</dd>' + (edit ? '<button type="button" class="bk-edit" data-bk-go="' + n + '" aria-label="' + esc(T('bk.edit') + ': ' + t) + '">' + T('bk.edit') + '</button>' : '') + '</div>').join('') + '</dl></div>';
+      const field = (id, k, input) => '<div class="bk-field"><label for="' + id + '">' + T(k) + '</label>' + input + '</div>';
+
+      const utc = (day, h) => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, h - BK.utc)); };
+      const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
+      function ics(k) {
+        const safe = (s) => s.replace(/([,;])/g, '\\$1');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BK.name + '//Booking//EN', 'BEGIN:VEVENT', 'UID:' + k.ref + '@' + BK.key, 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(utc(k.day, +k.time)), 'DURATION:PT' + BK.minutes(k) + 'M', 'SUMMARY:' + safe(BK.name + ': ' + BK.title(k)), 'LOCATION:' + safe(BK.place(k)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); calUrls.push(u); return u;
+      }
+      const card = (k) => '<div class="bk-card"><p>' + T('bk.ref') + ': <bdi class="bk-ref" dir="ltr">' + k.ref + '</bdi></p>' + sum(false, k) + '<div class="bk-acts">' + (sure === k.ref
+        ? '<button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.sure') + '</button><button type="button" class="link" data-bk-keep>' + T('bk.keep') + '</button>'
+        : '<a class="link" download="' + BK.key + '.ics" href="' + ics(k) + '">' + T('bk.cal') + '</a><button type="button" class="link" data-bk-change="' + k.ref + '">' + T('bk.change') + '</button><button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.cancel') + '</button>') + '</div></div>';
+      const strip = () => { const t0 = iso(new Date()), t1 = iso(plus(today(), 1)); return '<div class="days">' + days().map((d) => { const v = iso(d); return opt('bk-day', v, S.day === v, '<small>' + (v === t0 ? T('bk.today') : v === t1 ? T('bk.tomorrow') : fmt(d, { weekday: LG() === 'ar' ? 'long' : 'short' })) + '</small><b>' + d.getDate() + '</b><small>' + fmt(d, { month: 'short' }) + '</small>', 'day'); }).join('') + '</div>'; };
+      const grid = () => {
+        const base = today(), m = month || (S.day ? fromIso(S.day) : firstDay()), first = new Date(m.getFullYear(), m.getMonth(), 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0), end = plus(base, BK.reach);
+        const wk = [0, 1, 2, 3, 4, 5, 6].map((i) => '<small>' + fmt(new Date(2026, 1, 1 + i), { weekday: LG() === 'ar' ? 'long' : 'short' }) + '</small>').join('');
+        let cells = '<i></i>'.repeat(first.getDay()); for (let i = 1; i <= last.getDate(); i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), v = iso(d); cells += opt('bk-day', v, S.day === v, '<b>' + i + '</b>', 'cell', 'radio', !open(d)); }
+        const arrow = (dir, off) => '<button type="button" class="bk-x" data-bk-month="' + dir + '"' + (off ? ' disabled' : '') + ' aria-label="' + T(dir < 0 ? 'bk.prevM' : 'bk.nextM') + '"><svg class="icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+        return '<div class="cal"><div class="cal-top">' + arrow(-1, first <= base) + '<b>' + fmt(first, { month: 'long', year: 'numeric' }) + '</b>' + arrow(1, last >= end) + '</div><div class="cal-wk" aria-hidden="true">' + wk + '</div><div class="cal-grid">' + cells + '</div></div>';
+      };
+      function html() {
+        const st = STEPS[step - 1];
+        if (view === 'gone') return '<div class="bk-done">' + q('bk.gone') + '</div>';
+        if (view !== 'flow') return '<div class="bk-done">' + q(view === 'done' ? 'bk.doneT' : 'bk.mineT') + (view === 'done' ? [S] : load()).map(card).join('') + '<p class="hint bk-demo">' + T('bk.demo') + '</p></div>';
+        if (st.id === 'time') return '<fieldset aria-labelledby="bk-q">' + q('bk.qday') + (BK.calendar ? grid() : strip()) + '</fieldset><div id="bk-times"></div><p class="hint">' + (BK.timeNote ? BK.timeNote(S) : '') + T('bk.sample') + '</p>';
+        if (st.id !== 'you') return st.html(S, H);
+        return '<div class="bk-field"><label class="bk-q" id="bk-q" for="bk-name" tabindex="-1">' + T('bk.qname') + '</label><input id="bk-name" name="name" autocomplete="name" aria-describedby="bk-err" value="' + esc(S.name) + '"></div>' +
+          field('bk-phone', 'bk.phone', '<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err" placeholder="' + BK.phone.hint + '" value="' + esc(S.phone) + '">') +
+          field('bk-note', 'bk.note', '<textarea id="bk-note" name="note" rows="2" placeholder="' + esc(T('bk.notePh')) + '">' + esc(S.note) + '</textarea>') +
+          '<p class="bk-gh">' + T('bk.summary') + '</p>' + sum(true) + '<p class="hint bk-demo">' + T('bk.demo') + '</p>';
+      }
+      function times() { const h = $('#bk-times'); if (h) h.innerHTML = !S.day ? '' : '<fieldset aria-labelledby="bk-qt">' + q('bk.qtime', 'bk-qt') + '<div class="opts">' + slots(S.day).map((x) => opt('bk-time', String(x), S.time === String(x), timeText(x))).join('') + '</div></fieldset>'; }
+      function steps() { nav.hidden = view !== 'flow'; nav.innerHTML = STEPS.map((st, i) => { const n = i + 1; return '<li><button type="button" class="bk-step' + (n !== step && ok(n) && reach(n) ? ' is-done' : '') + '" data-bk-go="' + n + '"' + (n === step ? ' aria-current="step"' : '') + (reach(n) ? '' : ' disabled') + '>' + T(st.key) + '</button></li>'; }).join(''); }
+      function render() {
+        calUrls.splice(0).forEach((u) => URL.revokeObjectURL(u)); steps(); body.innerHTML = html(); times();
+        const flow = view === 'flow'; back.hidden = !flow || step === 1; next.hidden = !flow || step === LAST; final.hidden = !flow || step !== LAST; done.hidden = flow;
+      }
+      const focusQ = () => { body.scrollTop = 0; $('#bk-q')?.focus({ preventScroll: true }); };
+      const go = (n) => { if (n < 1 || n > LAST || !reach(n)) return; if (S.day && !okTime() && n >= AT) { S.time = null; if (!open(fromIso(S.day))) S.day = null; if (n > AT) n = AT; } step = n; err.textContent = ''; render(); focusQ(); };
+      function show(from) { opener = from; err.textContent = ''; sure = null; box.hidden = false; document.body.style.overflow = 'hidden'; render(); focusQ(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener && opener.offsetParent !== null) opener.focus({ preventScroll: true }); else [...document.querySelectorAll('[data-menu-open], .tools [data-book]')].find((x) => x.offsetParent !== null)?.focus({ preventScroll: true }); }
+      const fresh = () => { const old = S; S = blank(); S.name = old.name; S.phone = old.phone; };
+
+      document.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mybk]');
+        if (m) { view = 'mine'; show(m); return; }
+        const b = e.target.closest('[data-book]');
+        if (!b || box.contains(b)) return;
+        if (view !== 'flow' || S.ref) fresh();
+        view = 'flow'; BK.enter(S, b); step = firstOpen(); show(b);
+      });
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.name === 'bk-day') { S.day = t.value; if (S.time && !slots(S.day).includes(+S.time)) S.time = null; times(); $('#bk-times').scrollIntoView({ block: 'nearest' }); }
+        else if (t.name === 'bk-time') S.time = t.value;
+        else if (STEPS[step - 1].change && STEPS[step - 1].change(t, S, box)) { const top = body.scrollTop, id = t.name + t.value; render(); body.scrollTop = top; [...box.querySelectorAll('input, select')].find((x) => x.name + x.value === id)?.focus({ preventScroll: true }); }
+        err.textContent = ''; steps();
+      });
+      box.addEventListener('input', (e) => { const k = { 'bk-name': 'name', 'bk-phone': 'phone', 'bk-note': 'note' }[e.target.id]; if (k) { S[k] = e.target.value; err.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+      const why = (n) => { const st = STEPS[n - 1]; return T(st.id === 'time' ? (S.day ? 'bk.errTime' : 'bk.errDay') : st.err(S)); };
+      box.addEventListener('click', (e) => {
+        const at = (s) => e.target.closest(s), g = at('[data-bk-go]');
+        if (g) { if (!g.disabled) go(+g.dataset.bkGo); return; }
+        if (at('[data-bk-close]')) return close();
+        if (at('[data-bk-back]')) return go(step - 1);
+        const mo = at('[data-bk-month]');
+        if (mo) { const m = month || (S.day ? fromIso(S.day) : firstDay()); month = new Date(m.getFullYear(), m.getMonth() + +mo.dataset.bkMonth, 1); render(); $('[data-bk-month="' + mo.dataset.bkMonth + '"]').focus(); return; }
+        const ch = at('[data-bk-change]'), cx = at('[data-bk-cancel]');
+        if (ch) { S = Object.assign(blank(), load().find((x) => x.ref === ch.dataset.bkChange) || S); if (!okTime()) S.day = S.time = null; view = 'flow'; return go(AT); }
+        if (at('[data-bk-keep]')) { sure = null; err.textContent = ''; return render(); }
+        if (cx) {
+          const ref = cx.dataset.bkCancel;
+          if (sure !== ref) { sure = ref; render(); $('[data-bk-cancel="' + ref + '"]').focus(); return; }
+          store(load().filter((x) => x.ref !== ref)); fresh(); sure = null; err.textContent = ''; view = view === 'mine' && load().length ? 'mine' : 'gone'; render(); focusQ(); return;
+        }
+        if (at('[data-bk-next]')) { if (!ok(step)) { err.textContent = why(step); return; } return go(step + 1); }
+        if (at('[data-bk-final]')) {
+          if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
+          if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+          S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
+          const old = load().some((x) => x.ref === S.ref); store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); if (!old) BK.saved(); view = 'done'; sure = null; render(); focusQ();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close();
+        if (e.key !== 'Tab') return;
+        const f = [...panel.querySelectorAll('button, a[href], input, textarea, select')].filter((x) => !x.disabled && x.offsetParent !== null), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.addEventListener('langchange', () => { if (!box.hidden) render(); });
+      mine();
+    })();
+
+    /* ---------- MENU AND PHONE BAR ---------- */
+    (function () {
+      const menu = document.getElementById('menu'), open = document.querySelector('[data-menu-open]');
+      const set = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) menu.querySelector('[data-menu-close]').focus(); };
+      open.addEventListener('click', () => set(true));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close], [data-book]')) { set(false); if (e.target.closest('[data-menu-close]')) open.focus(); } }, true);
+      document.addEventListener('keydown', (e) => {
+        if (menu.hidden) return;
+        if (e.key === 'Escape') { set(false); open.focus(); }
+        if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button, a')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      const bar = document.querySelector('[data-phonebar]'), cta = document.querySelector('.hero .cta');
+      const sync = () => { const on = cta.getBoundingClientRect().bottom < 60; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on && innerWidth < 900); };
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    })();
+
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>
